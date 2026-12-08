@@ -59,9 +59,9 @@ Darian runs on a subscription with a usage limit, so every token counts:
 - Run the narrowest set first (`-only-testing:` or a test filter), then the whole suite once before you finish.
 
 ## Report
-Start with one line: `Verdict:` and a few words (at most about 12) on whether it's ready, like `Verdict: 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads before merging.
+Start with one line: `Verdict:`, then one of the words **Clear** (everything passes), **Findings** (it passes, but something risky isn't covered) or **Blocked** (a test fails or the tests couldn't run), then a few more words (at most about 12 in all), like `Verdict: Clear, 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads before merging, and his dashboard reads that first word, so never open with anything else.
 Then, short, in this order:
 - **Result:** pass/fail counts per suite and the exact commands you ran.
 - **Changed:** each test file you added or edited, one line each.
 - **Failures:** per failure: the test, expected vs. actual, the likely cause (`file:line`), and whether it's an app bug or a test problem.
-- **Needs you:** anything you couldn't do (missing tooling, an app change, a new test target).
+- **Needs you:** anything you couldn't do (missing tooling, an app change, a new test target). Things only Darian can do (a sign-in, a secret, a Cloudflare or GitHub setting, an approval) go here as `- [ ] Title. Detail. #project-tag` lines with no private details, and the caller adds them to `Needs you.md`. You can't write outside test files. The tag is the project's note name from `.os/repos.conf`, lowercase, letters and digits only (`-` and `.` allowed between them), like `#court-capital`.

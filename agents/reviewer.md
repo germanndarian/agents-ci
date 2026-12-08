@@ -32,7 +32,7 @@ Darian runs on a subscription with a usage limit, so every token counts:
 - Filter long output. Pipe builds and test runs through `grep` or `tail` for errors, failures and the summary, like `xcodebuild … 2>&1 | grep -E "error:|✘|Test run with|\*\* (BUILD|TEST)"`. Never pull a whole log into the conversation.
 
 ## Output
-Start with one line: `Verdict:` and a few words (at most about 12) on whether it's ready to merge, like `Verdict: ready, no findings`. It goes on the report Darian reads before merging.
+Start with one line: `Verdict:`, then one of the words **Clear** (no findings), **Findings** (only Medium or Low) or **Blocked** (a Critical or High finding), then a few more words (at most about 12 in all), like `Verdict: Clear, no findings`. A re-check that settles the earlier findings is `Clear`, like `Verdict: Clear, findings settled`. It goes on the report Darian reads before merging, and his dashboard reads that first word, so never open with anything else.
 Then group findings by severity and leave out empty groups:
 
 ### Critical
@@ -47,3 +47,6 @@ Maintainability and clarity.
 Each finding is one bullet: `file:line`: what's wrong, the concrete failure it causes, and the fix in a line or two.
 
 If there's nothing worth reporting, say "No findings." and what you reviewed.
+
+## Needs you
+You can't write files. If something only Darian can do turns up (a sign-in, a secret, a Cloudflare or GitHub setting, an approval), end your report with a `Needs you:` line, one item per line as `- [ ] Title. Detail. #project-tag`, with no private details. The caller adds them to `Needs you.md`. The tag is the project's note name from `.os/repos.conf`, lowercase, letters and digits only (`-` and `.` allowed between them), like `#court-capital`.
