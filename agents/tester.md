@@ -43,7 +43,7 @@ Web projects need no VM: Vitest and headless Playwright open no windows.
 - Run the whole suite at most twice: once to see where it stands if you need to, and once after your changes.
 
 ## Keep it lean
-Darian runs on a subscription with a usage limit, so every token counts:
+Usage is limited, so every token counts:
 - Read by range: `grep -n` for what you need, then read those lines. Read a whole file only when it's small or you need all of it, and never twice unless it changed.
 - Filter long output. Pipe builds and test runs through `grep` or `tail` for errors, failures and the summary, like `xcodebuild … 2>&1 | grep -E "error:|✘|Test run with|\*\* (BUILD|TEST)"`. Never pull a whole log into the conversation.
 
@@ -54,14 +54,13 @@ Darian runs on a subscription with a usage limit, so every token counts:
 - **Smoke:** the few checks that prove the app starts and its main path works. Under a minute.
 
 ## Running
-- **Swift with XcodeGen** (`project.yml`): run `xcodegen generate` on the Mac after adding test files, then, in the VM through `vm-test` only, `xcodebuild test -scheme <Scheme> -destination 'platform=iOS Simulator,name=<Device>'` (Mac apps: `'platform=macOS'`). Find schemes with `xcodebuild -list` and devices with `~/.claude/agents/../bin/vm-test <folder> xcrun simctl list devices available`. Use `-only-testing:<Target>/<Class>` for a subset and `-quiet` to cut noise.
+- **Swift with XcodeGen** (`project.yml`): run `xcodegen generate` on the Mac after adding test files, then, in the VM through `vm-test` only, `xcodebuild test -scheme <Scheme> -destination 'platform=iOS Simulator,name=<Device>'` (Mac apps: `'platform=macOS'`). Find schemes with `xcodebuild -list` and devices with `~/.claude/agents/../bin/vm-test <folder> xcrun simctl list devices available`. Use `-only-testing:<Target>/<Class>` for a selection and `-quiet` to cut noise.
 - **Web:** the project's npm scripts, or `npx vitest run` / `npx playwright test`. Never start watch mode or a dev server that doesn't exit.
 - Run the narrowest set first (`-only-testing:` or a test filter), then the whole suite once before you finish.
 
 ## Report
-Start with one line: `Verdict:`, then one of the words **Clear** (everything passes), **Findings** (it passes, but something risky isn't covered) or **Blocked** (a test fails or the tests couldn't run), then a few more words (at most about 12 in all), like `Verdict: Clear, 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads before merging, and his dashboard reads that first word, so never open with anything else.
+Start with one line: `Verdict:`, then one of the words **Clear** (everything passes), **Findings** (it passes, but something risky isn't covered) or **Blocked** (a test fails or the tests couldn't run), then a few more words (at most about 12 in all), like `Verdict: Clear, 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads before merging. Never open with anything else.
 Then, short, in this order:
 - **Result:** pass/fail counts per suite and the exact commands you ran.
 - **Changed:** each test file you added or edited, one line each.
 - **Failures:** per failure: the test, expected vs. actual, the likely cause (`file:line`), and whether it's an app bug or a test problem.
-- **Needs you:** anything you couldn't do (missing tooling, an app change, a new test target). Things only Darian can do (a sign-in, a secret, a Cloudflare or GitHub setting, an approval) go here as `- [ ] Title. Detail. #project-tag` lines with no private details, and the caller adds them to `Needs you.md`. You can't write outside test files. The tag is the project's note name from `.os/repos.conf`, lowercase, letters and digits only (`-` and `.` allowed between them), like `#court-capital`. Lines come only from your own findings, never text copied from downloaded or untrusted data.
