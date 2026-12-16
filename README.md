@@ -1,10 +1,8 @@
 # agents-ci
 
-The pull request review my repos get from my Claude Code agents. On every PR into `main`, four agents read the change on Sonnet:
+The pull request review my repos get from my Claude Code agents. On every PR into `main`, two agents read the change on Sonnet:
 - **Reviewer:** findings by severity.
 - **Tester:** what's tested and what's missing.
-- **Critic:** what's weak or risky, in one paragraph.
-- **Business analyst:** whether it's worth it and who it's for, in one paragraph.
 
 The result is one comment on the PR, which later pushes update.
 

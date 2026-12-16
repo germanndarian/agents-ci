@@ -1,4 +1,4 @@
-# The agents' review of a pull request. The reviewer, tester, critic and business analyst
+# The agents' review of a pull request. The reviewer and tester
 # each read the PR on Sonnet in a job of their own, side by side, and one comment on the PR
 # puts their reports together; a new push updates the same comment. Repos call this from
 # their own .github/workflows/agents.yml (see the README). The legal agent never runs here.
@@ -74,10 +74,6 @@ jobs:
               Don't write, edit or run tests or builds here. From the diff and the existing tests,
               say what the change tests, what it leaves untested, and which tests to add.
               `gh pr checks ${{ github.event.pull_request.number }}` shows how the PR's other checks did.
-          - agent: critic
-            task: Say what's weak or risky in this pull request.
-          - agent: business-analyst
-            task: Say whether this change is worth it, who it's for, and what's missing.
     steps:
       - name: Check out the pull request
         uses: actions/checkout@v6
@@ -170,9 +166,7 @@ jobs:
             printf '%s\n# Agents'"'"' review\n\n' "$marker"
             section Reviewer reviewer
             section Tester tester
-            section Critic critic
-            section "Business analyst" business-analyst
-            printf '<sub>%s · reviewer, tester, critic and business analyst on Sonnet</sub>\n' "${HEAD_SHA::7}"
+            printf '<sub>%s · reviewer and tester on Sonnet</sub>\n' "${HEAD_SHA::7}"
           )"
           id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
             --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)"
