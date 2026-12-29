@@ -3,10 +3,9 @@
 # GitHub downloads this whole repo to run this action, so agents/ sits three folders up.
 #
 # Left out on purpose:
-# - legal.md: the legal agent only ever runs when I ask for it, never in CI.
-# - github.md: the GitHub agent belongs to my Mac's approval gate.
-# - the frontmatter hooks: they point at my Mac's gate and dashboard. In CI the workflow's
-#   tool permissions are the guard instead (read tools only).
+# - legal.md and github.md: these agents are not part of the review, so they never run in CI.
+# - the frontmatter hooks: they only work outside CI. Here the workflow's tool permissions
+#   are the guard instead (read tools only).
 set -euo pipefail
 
 agents="$(cd "$(dirname "$0")/../../../agents" && pwd)"
