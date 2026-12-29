@@ -32,7 +32,7 @@ Usage is limited, so every token counts:
 - Filter long output. Pipe builds and test runs through `grep` or `tail` for errors, failures and the summary, like `xcodebuild … 2>&1 | grep -E "error:|✘|Test run with|\*\* (BUILD|TEST)"`. Never pull a whole log into the conversation.
 
 ## Output
-Start with one line: `Verdict:`, then one of the words **Clear** (no findings), **Findings** (only Medium or Low) or **Blocked** (a Critical or High finding), then a few more words (at most about 12 in all), like `Verdict: Clear, no findings`. A re-check that settles the earlier findings is `Clear`, like `Verdict: Clear, findings settled`. It goes on the report Darian reads, and the web dashboard reads that first word, so never open with anything else.
+Start with one line: `Verdict:`, then one of the words **Clear** (no findings), **Findings** (only Medium or Low) or **Blocked** (a Critical or High finding), then a few more words (at most about 12 in all), like `Verdict: Clear, no findings`. A re-check that settles the earlier findings is `Clear`, like `Verdict: Clear, findings settled`. It goes on the report Darian reads. Never open with anything else.
 Then group findings by severity and leave out empty groups:
 
 ### Critical

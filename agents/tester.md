@@ -62,7 +62,7 @@ Usage is limited, so every token counts:
 - Run the narrowest set first (`-only-testing:` or a test filter), then the whole suite once before you finish.
 
 ## Report
-Start with one line: `Verdict:`, then one of the words **Clear** (everything passes), **Findings** (it passes, but something risky isn't covered) or **Blocked** (a test fails or the tests couldn't run), then a few more words (at most about 12 in all), like `Verdict: Clear, 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads, and the web dashboard reads that first word, so never open with anything else.
+Start with one line: `Verdict:`, then one of the words **Clear** (everything passes), **Findings** (it passes, but something risky isn't covered) or **Blocked** (a test fails or the tests couldn't run), then a few more words (at most about 12 in all), like `Verdict: Clear, 42 tests pass, 3 new ones for saving`. It goes on the report Darian reads. Never open with anything else.
 Then, short, in this order:
 - **Result:** pass/fail counts per suite and the exact commands you ran.
 - **Changed:** each test file you added or edited, one line each.
