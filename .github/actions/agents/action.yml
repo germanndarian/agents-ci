@@ -1,7 +1,7 @@
 name: Install the agents
 description: >-
   Copies the shared agents from this repo into ~/.claude/agents on the runner, so Claude Code
-  finds them. The legal and GitHub agents stay behind, and the agents' local hooks are dropped.
+  finds them. Only the review agents are installed, without their frontmatter hooks.
 runs:
   using: composite
   steps:
